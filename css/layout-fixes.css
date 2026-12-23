@@ -1,0 +1,96 @@
+/* UI alignment and responsive consistency fixes
+   Loaded after the original theme styles to avoid modifying vendor CSS. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+body { width: 100%; min-width: 320px; overflow-x: hidden; }
+img, svg, video, iframe { max-width: 100%; }
+img { height: auto; }
+iframe { display: block; width: 100%; border: 0; }
+
+.page-wrapper { width: 100%; overflow: clip; }
+.auto-container { width: min(100% - 40px, 1320px); margin-inline: auto; }
+.row { --bs-gutter-x: 24px; }
+.row > [class*="col-"] { min-width: 0; }
+
+h1, h2, h3, h4, h5, h6, p { overflow-wrap: anywhere; }
+button, input, select, textarea { max-width: 100%; font: inherit; }
+button, .theme-btn, a { -webkit-tap-highlight-color: transparent; }
+input, select, textarea { width: 100%; min-height: 46px; }
+textarea { min-height: 140px; resize: vertical; }
+
+.main-header { width: 100%; }
+.main-header .header-lower .inner-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: nowrap;
+}
+.main-header .logo-box, .main-header .nav-outer, .main-header .options-box {
+  min-width: 0;
+}
+.main-header .logo img { display: block; max-width: 190px; width: 100%; height: auto; }
+.main-header .main-menu .navigation { display: flex; align-items: center; flex-wrap: wrap; }
+.main-header .options-box { display: flex; align-items: center; gap: 16px; }
+.main-header .options-box > * { flex: 0 0 auto; }
+
+.page-title { padding-block: clamp(48px, 7vw, 90px); }
+.page-title h2 { line-height: 1.15; }
+.bread-crumb { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.contact-page-section .row { align-items: stretch; }
+.contact-page-section .info-column,
+.contact-page-section .map-column { display: flex; }
+.contact-page-section .info-column .inner-column,
+.contact-page-section .map-column .inner-column { width: 100%; }
+.contact-page-section .map-outer { width: 100%; min-height: 320px; }
+.contact-page-section .map-outer iframe { width: 100%; min-height: 320px; }
+.contact-boxed { width: 100%; max-width: 100%; }
+.contact-form .form-group { min-width: 0; }
+.contact-form .buttons-box { display: flex; flex-wrap: wrap; }
+
+.main-footer .widgets-section .row { row-gap: 24px; }
+.main-footer .footer-bottom > .d-flex { gap: 16px; }
+.main-footer .footer-bottom .cards img { max-width: 100%; height: auto; }
+
+@media (max-width: 1199px) {
+  .auto-container { width: min(100% - 32px, 960px); }
+  .main-header .header-lower .inner-container { gap: 16px; }
+  .main-header .logo img { max-width: 160px; }
+  .main-header .options-box { gap: 12px; }
+}
+
+@media (max-width: 991px) {
+  .auto-container { width: min(100% - 32px, 720px); }
+  .main-header .header-lower .inner-container { flex-wrap: wrap; }
+  .main-header .nav-outer { flex: 1 1 100%; }
+  .main-header .main-menu .navigation { justify-content: center; }
+  .contact-page-section .info-column,
+  .contact-page-section .map-column { display: block; }
+  .contact-page-section .map-column { margin-top: 24px; }
+}
+
+@media (max-width: 767px) {
+  .auto-container { width: calc(100% - 28px); }
+  .row { --bs-gutter-x: 16px; }
+  .main-header .header-lower .inner-container { justify-content: space-between; }
+  .main-header .logo img { max-width: 138px; }
+  .main-header .options-box { gap: 10px; }
+  .page-title { padding-block: 42px; }
+  .page-title h2 { font-size: clamp(28px, 7vw, 40px); }
+  .contact-page-section .map-outer,
+  .contact-page-section .map-outer iframe { min-height: 260px; }
+  .contact-boxed { padding-inline: 18px; }
+  .main-footer .footer-bottom > .d-flex { align-items: flex-start !important; flex-direction: column; }
+  .main-footer .widgets-section { padding-block: 56px 30px; }
+}
+
+@media (max-width: 479px) {
+  .auto-container { width: calc(100% - 24px); }
+  .main-header .options-box { gap: 8px; }
+  .main-header .logo img { max-width: 118px; }
+  .contact-boxed { padding-inline: 12px; }
+  .contact-form .theme-btn { width: 100%; }
+}
